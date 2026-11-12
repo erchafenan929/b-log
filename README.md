@@ -58,11 +58,22 @@ npm run build     # 等价于 hexo generate，产物在 public/
 
 ## 写一篇文章
 
-先在终端进入项目目录：VS Code / PowerShell 敲 `cd D:\b-log`，CMD 敲 `cd /d D:\b-log`，Git Bash 敲 `cd /d/b-log`。推荐用命令创建文章——`scaffolds/post.md` 已配好模板，生成的文件自带标题、日期、分类、标签和摘要分隔，直接改内容即可：
+**每次写博客的固定四步**（站点已上线，不用再进任何设置页）：
+
+| 步骤 | 做什么 |
+| --- | --- |
+| 1 新建 | 终端敲 `node node_modules/hexo-cli/bin/hexo new "文章标题"`，文件生成在 `source/_posts/` |
+| 2 写 | 打开生成的 `.md`，`<!-- more -->` 上面写首页摘要、下面写正文，`Ctrl+S` |
+| 3 看 | 刷新 `http://localhost:4000` 就能看到（改 `.md` **不用**重启预览）；没开预览就双击桌面「博客-本地预览」 |
+| 4 发 | `git add .` → `git commit -m "新文章"` → `GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=Never git -c http.sslVerify=false push`，等 1–2 分钟自动上线 |
+
+VS Code **打开文件夹 `D:\b-log`** 后，新建终端会自动停在项目目录，**不用敲 `cd`**。推荐用命令创建文章——`scaffolds/post.md` 已配好模板，生成的文件自带标题、日期、分类、标签和摘要分隔，直接改内容即可：
 
 ```bash
-npx hexo new "文章标题"
+node node_modules/hexo-cli/bin/hexo new "文章标题"
 ```
+
+> 不要用 `npx hexo`：终端不在项目目录时会联网重新下载整个 hexo，看起来像「没反应」。
 
 也可以直接在 `source/_posts/` 下手动新建 `.md` 文件，效果一样。文件内容长这样：
 
@@ -87,7 +98,7 @@ tags:
 
 - **文件名即 URL**：`permalink: :title/`，所以 `hello-b-log.md` → `/hello-b-log/`。想要英文路径就用英文文件名（标题仍可中文）。
 - `<!-- more -->` 控制首页摘要的截断点，不写则由主题自动截取。
-- 草稿放 `source/_drafts/`，默认不发布；`npx hexo publish "标题"` 可发布。
+- 草稿放 `source/_drafts/`，默认不发布；想发布就把它移进 `source/_posts/`，或敲 `node node_modules/hexo-cli/bin/hexo publish "标题"`。
 - 图片放 `source/img/`，正文里用 `/img/xxx.png` 引用。
 - 更详细的写法教程见 `source/_drafts/` 里的《怎么写一篇新文章》和《Markdown 常用语法速查》。
 
@@ -140,7 +151,7 @@ Fluid 内置但默认未开启的能力，都在 `_config.fluid.yml` 里加配�
 
 项目自带 `.vscode/settings.json`。用 VS Code **打开文件夹 `D:\b-log`**（文件 → 打开文件夹，不要只打开单个文件），再「终端 → 新建终端」：会自动使用 Git Bash 并停在 `D:\b-log`，**不用敲 `cd`**，本文所有命令原样可用。
 
-如果提示符是 `PS ...>`（PowerShell），说明配置没生效：`Ctrl+Shift+P` → `Terminal: Select Default Profile` → 选 `Git Bash`，关掉旧终端再新建一个。也可以留在 PowerShell，用 `cd D:\b-log` 配合 `npm.cmd run dev` / `npx.cmd hexo new "标题"`。
+如果提示符是 `PS ...>`（PowerShell），说明配置没生效：`Ctrl+Shift+P` → `Terminal: Select Default Profile` → 选 `Git Bash`，关掉旧终端再新建一个。也可以留在 PowerShell，用 `cd D:\b-log` 配合 `npm.cmd run dev` / `node node_modules/hexo-cli/bin/hexo new "标题"`。
 
 项目另有 `.vscode/tasks.json`：按 **`Ctrl+Shift+B`** 直接启动预览（端口 4001），它调用项目内的 hexo，不经过 `npx` 和终端 shell，不受执行策略与当前目录影响。改完 `.yml` 配置后停掉任务、再按一次即可重启。逐步说明见 [CUSTOMIZE.md](./CUSTOMIZE.md)。
 
@@ -148,7 +159,7 @@ Fluid 内置但默认未开启的能力，都在 `_config.fluid.yml` 里加配�
 
 ## 常用命令
 
-> **终端怎么选**：推荐 **Git Bash**，本文命令可原样照抄。若用 VS Code 默认的 PowerShell，本机执行策略是 `Restricted`，`npm` / `npx` 会因 `.ps1` 被禁止而报错，要写成 `npm.cmd run dev`、`npx.cmd hexo new "标题"`；CMD 终端里 `npm` 可直接使用。进入目录的写法分别是：PowerShell `cd D:\b-log`、CMD `cd /d D:\b-log`、Git Bash `cd /d/b-log`。
+> **终端怎么选**：推荐 **Git Bash**，本文命令可原样照抄。若用 VS Code 默认的 PowerShell，本机执行策略是 `Restricted`，`npm` / `npx` 会因 `.ps1` 被禁止而报错，要写成 `npm.cmd run dev`、`node node_modules/hexo-cli/bin/hexo new "标题"`；CMD 终端里 `npm` 可直接使用。进入目录的写法分别是：PowerShell `cd D:\b-log`、CMD `cd /d D:\b-log`、Git Bash `cd /d/b-log`。
 
 | 命令 | 作用 |
 | --- | --- |
@@ -156,5 +167,5 @@ Fluid 内置但默认未开启的能力，都在 `_config.fluid.yml` 里加配�
 | `npm run dev` | 本地预览（localhost:4000） |
 | `npm run build` | 生成 `public/` |
 | `npm run clean` | 清缓存 |
-| `npx hexo new "标题"` | 新建文章 |
-| `npx hexo new page "页面名"` | 新建自定义页面 |
+| `node node_modules/hexo-cli/bin/hexo new "标题"` | 新建文章 |
+| `node node_modules/hexo-cli/bin/hexo new page "页面名"` | 新建自定义页面 |
