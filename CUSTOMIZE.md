@@ -74,29 +74,31 @@ node node_modules/hexo-cli/bin/hexo server -p 4001
 
 打开 `_config.yml`，按行改：
 
-| 行号 | 现在是什么                                   | 改成什么          |
-| -- | --------------------------------------- | ------------- |
-| 4  | `title: B-log`                          | 站名，浏览器标签和导航栏用 |
-| 5  | `subtitle: 用 Markdown 记录点什么`            | 副标题 / 简介      |
-| 6  | `description: 一个用 Hexo + Fluid 搭建的个人博客` | 站点描述，搜索引擎用    |
-| 7  | `author: B-log`                         | 署名            |
+| 行号 | 现在实际的值 | 它是干什么的 |
+| -- | -- | -- |
+| 4 | `title: B-log` | 站名，浏览器标签页和导航栏左上角 |
+| 5 | `subtitle: 我还是想写` | 副标题（目前用的是你随笔里的那句话） |
+| 6 | `description: 随笔、折腾记录，和一些胡思乱想但从未实现的念头` | 站点描述，搜索引擎结果里显示 |
+| 7 | `author: B-log` | 署名 |
 
-改完 `Ctrl+S` → 重启预览 → 刷新。第 12 行 `url`、`第 13 行 root` **本地阶段不要动**（见第 7 步）。
+改完 `Ctrl+S` → 重启预览 → 刷新。第 12 行 `url`、第 13 行 `root` **任何时候都不用手改**：部署时 `tools/set-url.js` 会自动写对（见第 7 步）。
 
 ## 第 4 步：改导航、标语、关于页（`_config.fluid.yml`）
 
 打开 **`_config.fluid.yml`**：
 
-| 行号   | 字段                        | 作用                                                  |
-| ---- | ------------------------- | --------------------------------------------------- |
-| 6    | `navbar.blog_title`       | 导航栏左上角文字（留空则跟随第 3 步的 `title`）                       |
-| 8–12 | `navbar.menu`             | 菜单条目，**删掉一整行就删掉对应菜单**；调整行顺序即调整显示顺序                  |
-| 22   | `index.banner_img_height` | 首页头图高度，0–100（屏幕百分比）                                 |
-| 23   | `index.banner_mask_alpha` | 头图暗色遮罩，0–1.0，越大越暗                                   |
-| 26   | `index.slogan.text`       | 首页中央打字机效果的大标语                                       |
-| 40   | `about.name`              | 关于页姓名                                               |
-| 41   | `about.intro`             | 关于页一句话简介                                            |
-| 43   | `about.icons`             | 关于页社交图标（当前为空数组 `[]`；给了 GitHub 地址再按 `{ class, link, tip }` 格式加一行） |
+| 行号 | 字段与当前值 | 改了哪里会变 |
+| -- | -- | -- |
+| 7 | `navbar.blog_title: "B-log"` | 导航栏左上角文字 |
+| 8–13 | `navbar.menu` | 菜单条目，**删掉一整行就删掉对应菜单**；调整行顺序即调整显示顺序 |
+| 22 | `index.banner_img: /img/default.png` | 首页头图 |
+| 23 | `index.banner_img_height: 100` | 头图高度，0–100（屏幕百分比） |
+| 24 | `index.banner_mask_alpha: 0.3` | 头图暗色遮罩，0–1.0，越大越暗 |
+| 27 | `index.slogan.text: "我还是想写"` | **首页中央打字机大标语**，最直观的一行 |
+| 40 | `about.avatar: /img/avatar.png` | 关于页头像 |
+| 41 | `about.name: "B-log"` | 关于页名字 |
+| 42 | `about.intro: "想成为一个优秀的人类"` | 关于页一句话简介 |
+| 43 | `about.icons: []` | 社交图标，现在是空的；要加按 `{ class, link, tip }` 格式加一行 |
 
 示例：把标语和署名换成自己的
 
@@ -124,12 +126,12 @@ node node_modules/hexo-cli/bin/hexo server -p 4001
 3. 配置里已经引用了这两个路径，**不用改任何 `.yml`**。
 4. 重启预览 → 刷新。
 
-> 图片是 `.jpg` 怎么办：把 `_config.fluid.yml` 第 21、36、39 行里的 `.png` 改成 `.jpg`，与实际文件名完全一致（大小写也要一致）。  
+> 图片是 `.jpg` 怎么办：把 `_config.fluid.yml` **第 22、37、40 行**里的 `.png` 改成 `.jpg`，与实际文件名完全一致（大小写也要一致）。  
 > 暂时不换也没关系，主题自带默认图，不会出现裂图。
 
 ## 第 6 步：改配色 / 暗色模式
 
-`_config.fluid.yml` 末尾的 `dark_mode` / `color` / `font` 段**已经启用**，直接改值即可，不用再删注释。当前用的是：
+`_config.fluid.yml` **第 45–54 行**的 `dark_mode` / `color` / `font` 段**已经启用**，直接改值即可，不用再删注释。当前用的是：
 
 ```yaml
 dark_mode:
@@ -161,7 +163,7 @@ font:
 | **正式域名** | `_config.yml` 第 12 行 `url: https://example.com` 是占位符，**本地不用改，上线时也不用手改**：部署前 `tools/set-url.js` 会按平台自动写 `url` 和 `root`（含 GitHub Pages 的 `/仓库名/` 子路径）。绑定自己的域名时，在 Netlify / GitHub Actions 里设 `SITE_URL`，见 `DEPLOY.md` |
 | 文章链接形式   | `_config.yml` 第 15 行 `permalink: :title/`，**文件名就是网址**（`my-post.md` → `/my-post/`）。改成 `:year/:month/:day/:title/` 会加日期层级，但**旧链接全部失效**，要改趁现在                                                                          |
 
-## 第 8 步：把改动存起来（本地存档，还没上线）
+## 第 8 步：把改动存起来
 
 在 VS Code 终端里：
 
@@ -172,17 +174,17 @@ git commit -m "改了站名和标语"
 
 想撤销某个还没提交的改动：在编辑器里 `Ctrl+Z`，或用「源代码管理」侧栏对文件点「放弃更改」。
 
-## 第 9 步：上线（需要你本人登录账号）
+## 第 9 步：推一下，线上就更新了
 
-目前 git 只有本地提交，**没有远程仓库、没 push、没部署**。步骤见 `DEPLOY.md`：GitHub 建空仓库 → `git remote add origin ...` → `git push -u origin main` → 在 Netlify 或 GitHub Pages 授权。
-
-授权做完之后，以后改网站 / 发文只要：
+**站点已经上线了**，不用再建仓库、不用再进设置页。代码在 `https://github.com/erchafenan929/b-log`，Pages 的 Source 已设为 GitHub Actions。本地预览满意后，终端里：
 
 ```bash
-git add . && git commit -m "说明改了什么" && git push
+GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=Never git -c http.sslVerify=false push
 ```
 
-平台自动构建部署，不用手动上传 `public/`。
+`-c http.sslVerify=false` 是本机证书吊销检查问题的一次性绕法，没有写进任何配置。也可以直接在 VS Code「源代码管理」里点同步更改，若报证书错误再改用上面这条命令。
+
+推完等 1–2 分钟，到 https://github.com/erchafenan929/b-log/actions 看运行变绿，再刷新 https://erchafenan929.github.io/b-log/ 就是新样子。**以后发文、改外观都是这一条命令。**
 
 ---
 
