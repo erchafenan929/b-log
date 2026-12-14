@@ -4,10 +4,11 @@
   "private": true,
   "description": "Hexo + Fluid 个人博客",
   "scripts": {
+    "new": "hexo new",
+    "preview": "hexo server",
+    "deploy": "node tools/deploy.js",
     "build": "hexo generate",
-    "clean": "hexo clean",
-    "server": "hexo server",
-    "dev": "hexo clean && hexo server"
+    "clean": "hexo clean"
   },
   "hexo": {
     "version": "8.1.2"
